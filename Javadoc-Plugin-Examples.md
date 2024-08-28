@@ -1,4 +1,3 @@
-## Javadoc Plugin Examples
 
 ### Interface Example
 
