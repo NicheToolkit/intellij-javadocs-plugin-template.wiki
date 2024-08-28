@@ -1,5 +1,5 @@
 
-### Interface Example
+# Interface Example
 
 -  Code
 ```java
@@ -138,7 +138,7 @@ public interface TheInterfaceExample<I,E extends TheInterfaceExample<I,E>> exten
 
 ```
 
-### Enum Example
+# Enum Example
 
 -  Code
 ```java
@@ -271,7 +271,7 @@ public enum TheEnumExample implements RestKey<String> {
 
 ```
 
-### Class Example
+# Class Example
 
 -  Code
 ```java
