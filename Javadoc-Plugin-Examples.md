@@ -1,4 +1,3 @@
-
 # Interface Example
 
 -  Code
@@ -34,6 +33,12 @@ public interface TheInterfaceExample<I,E extends TheInterfaceExample<I,E>> exten
 
     @Deprecated
     default void theVoidMethodExample(@Nullable Integer param1, @NonNull String... params) throws RestException {}
+
+    @NonNull
+    default int[] theMethodExample(@Nullable Integer param1, @NonNull int... params) throws RestException {
+        return new int[0];
+    }
+
 }
 
 ```
@@ -55,8 +60,8 @@ import java.io.Serializable;
 /**
  * <code>TheInterfaceExample</code>
  * <p>The type the interface example interface.</p>
- * @param <I> {@link Object} <p>the parameter can be of any type.</p>
- * @param <E> {@link TheInterfaceExample} <p>the generic parameter is <code>TheInterfaceExample</code> type.</p>
+ * @param <I> {@link java.lang.Object} <p>the parameter can be of any type.</p>
+ * @param <E> {@link io.github.nichetoolkit.example.TheInterfaceExample} <p>the generic parameter is <code>TheInterfaceExample</code> type.</p>
  * @author Cyan (snow22314@outlook.com)
  * @see java.io.Serializable
  * @see java.lang.Deprecated
@@ -69,7 +74,7 @@ import java.io.Serializable;
 public interface TheInterfaceExample<I,E extends TheInterfaceExample<I,E>> extends Serializable {
     /**
      * <code>INTERFACE_FIELD_EXAMPLE</code>
-     * {@link String} <p>the constant <code>INTERFACE_FIELD_EXAMPLE</code> field.</p>
+     * {@link java.lang.String} <p>the constant <code>INTERFACE_FIELD_EXAMPLE</code> field.</p>
      * @see java.lang.String
      * @see com.fasterxml.jackson.annotation.JsonIgnore
      */
@@ -79,7 +84,7 @@ public interface TheInterfaceExample<I,E extends TheInterfaceExample<I,E>> exten
     /**
      * <code>getInterfaceField</code>
      * <p>the interface field getter method.</p>
-     * @return {@link String} <p>the interface field return object is <code>String</code> type.</p>
+     * @return {@link java.lang.String} <p>the interface field return object is <code>String</code> type.</p>
      * @see java.lang.String
      * @see com.fasterxml.jackson.annotation.JsonValue
      * @see org.springframework.lang.NonNull
@@ -91,7 +96,7 @@ public interface TheInterfaceExample<I,E extends TheInterfaceExample<I,E>> exten
     /**
      * <code>setInterfaceField</code>
      * <p>the interface field setter method.</p>
-     * @param interfaceField {@link String} <p>the interface field parameter is <code>String</code> type.</p>
+     * @param interfaceField {@link java.lang.String} <p>the interface field parameter is <code>String</code> type.</p>
      * @see java.lang.String
      * @see org.springframework.lang.NonNull
      * @see com.fasterxml.jackson.annotation.JsonCreator
@@ -102,11 +107,11 @@ public interface TheInterfaceExample<I,E extends TheInterfaceExample<I,E>> exten
     /**
      * <code>theMethodExample</code>
      * <p>the method example method.</p>
-     * @param param1 {@link Integer} <p>the param 1 parameter is <code>Integer</code> type.</p>
-     * @param param2 {@link String} <p>the param 2 parameter is <code>String</code> type.</p>
-     * @param param3 {@link String} <p>the param 3 parameter is <code>String</code> type.</p>
-     * @return {@link String} <p>the method example return object is <code>String</code> type.</p>
-     * @throws RestException {@link RestException} <p>the rest exception is <code>RestException</code> type.</p>
+     * @param param1 {@link java.lang.Integer} <p>the param 1 parameter is <code>Integer</code> type.</p>
+     * @param param2 {@link java.lang.String} <p>the param 2 parameter is <code>String</code> type.</p>
+     * @param param3 {@link java.lang.String} <p>the param 3 parameter is <code>String</code> type.</p>
+     * @return {@link java.lang.String} <p>the method example return object is <code>String</code> type.</p>
+     * @throws RestException {@link io.github.nichetoolkit.rest.RestException} <p>the rest exception is <code>RestException</code> type.</p>
      * @see java.lang.Integer
      * @see org.springframework.lang.Nullable
      * @see java.lang.String
@@ -121,9 +126,9 @@ public interface TheInterfaceExample<I,E extends TheInterfaceExample<I,E>> exten
     /**
      * <code>theVoidMethodExample</code>
      * <p>the void method example method.</p>
-     * @param param1 {@link Integer} <p>the param 1 parameter is <code>Integer</code> type.</p>
-     * @param params {@link String} <p>the params parameter is <code>String</code> type.</p>
-     * @throws RestException {@link RestException} <p>the rest exception is <code>RestException</code> type.</p>
+     * @param param1 {@link java.lang.Integer} <p>the param 1 parameter is <code>Integer</code> type.</p>
+     * @param params {@link java.lang.String} <p>the params parameter is <code>String</code> type.</p>
+     * @throws RestException {@link io.github.nichetoolkit.rest.RestException} <p>the rest exception is <code>RestException</code> type.</p>
      * @see java.lang.Integer
      * @see org.springframework.lang.Nullable
      * @see java.lang.String
@@ -134,6 +139,24 @@ public interface TheInterfaceExample<I,E extends TheInterfaceExample<I,E>> exten
      */
     @Deprecated
     default void theVoidMethodExample(@Nullable Integer param1, @NonNull String... params) throws RestException {}
+
+    /**
+     * <code>theMethodExample</code>
+     * <p>the method example method.</p>
+     * @param param1 {@link java.lang.Integer} <p>the param 1 parameter is <code>Integer</code> type.</p>
+     * @param params int <p>the params parameter is <code>int</code> type.</p>
+     * @return int <p>the method example return object is <code>int</code> type.</p>
+     * @throws RestException {@link io.github.nichetoolkit.rest.RestException} <p>the rest exception is <code>RestException</code> type.</p>
+     * @see java.lang.Integer
+     * @see org.springframework.lang.Nullable
+     * @see org.springframework.lang.NonNull
+     * @see io.github.nichetoolkit.rest.RestException
+     */
+    @NonNull
+    default int[] theMethodExample(@Nullable Integer param1, @NonNull int... params) throws RestException {
+        return new int[0];
+    }
+
 }
 
 ```
@@ -320,6 +343,12 @@ public class TheClassExample<I, E extends TheClassExample<I, E>> implements Seri
     @Deprecated
     public void theVoidMethodExample(@Nullable Integer param1, @NonNull String... params) throws RestException {
     }
+
+    @NonNull
+    public int[] theMethodExample(@Nullable Integer param1, @NonNull int... params) throws RestException {
+        return new int[0];
+    }
+
 }
 
 ```
@@ -340,8 +369,8 @@ import java.io.Serializable;
 /**
  * <code>TheClassExample</code>
  * <p>The type the class example class.</p>
- * @param <I> {@link Object} <p>the parameter can be of any type.</p>
- * @param <E> {@link TheClassExample} <p>the generic parameter is <code>TheClassExample</code> type.</p>
+ * @param <I> {@link java.lang.Object} <p>the parameter can be of any type.</p>
+ * @param <E> {@link io.github.nichetoolkit.example.TheClassExample} <p>the generic parameter is <code>TheClassExample</code> type.</p>
  * @author Cyan (snow22314@outlook.com)
  * @see java.io.Serializable
  * @see java.lang.Deprecated
@@ -354,18 +383,13 @@ import java.io.Serializable;
 public class TheClassExample<I, E extends TheClassExample<I, E>> implements Serializable {
     /**
      * <code>CLASS_FIELD_EXAMPLE</code>
-     * {@link String} <p>the constant <code>CLASS_FIELD_EXAMPLE</code> field.</p>
+     * {@link java.lang.String} <p>the constant <code>CLASS_FIELD_EXAMPLE</code> field.</p>
      * @see java.lang.String
      * @see com.fasterxml.jackson.annotation.JsonIgnore
      */
     @JsonIgnore
     public static final String CLASS_FIELD_EXAMPLE = "CLASS_FIELD_EXAMPLE";
 
-    /**
-     * <code>classField</code>
-     * {@link String} <p>the <code>classField</code> field.</p>
-     * @see java.lang.String
-     */
     private String classField;
 
     /**
@@ -378,7 +402,7 @@ public class TheClassExample<I, E extends TheClassExample<I, E>> implements Seri
     /**
      * <code>TheClassExample</code>
      * Instantiates a new the class example.
-     * @param classField {@link String} <p>the class field parameter is <code>String</code> type.</p>
+     * @param classField {@link java.lang.String} <p>the class field parameter is <code>String</code> type.</p>
      * @see java.lang.String
      */
     public TheClassExample(String classField) {
@@ -388,7 +412,7 @@ public class TheClassExample<I, E extends TheClassExample<I, E>> implements Seri
     /**
      * <code>getClassField</code>
      * <p>the class field getter method.</p>
-     * @return {@link String} <p>the class field return object is <code>String</code> type.</p>
+     * @return {@link java.lang.String} <p>the class field return object is <code>String</code> type.</p>
      * @see java.lang.String
      * @see com.fasterxml.jackson.annotation.JsonValue
      * @see org.springframework.lang.NonNull
@@ -402,7 +426,7 @@ public class TheClassExample<I, E extends TheClassExample<I, E>> implements Seri
     /**
      * <code>setClassField</code>
      * <p>the class field setter method.</p>
-     * @param classField {@link String} <p>the class field parameter is <code>String</code> type.</p>
+     * @param classField {@link java.lang.String} <p>the class field parameter is <code>String</code> type.</p>
      * @see java.lang.String
      * @see org.springframework.lang.NonNull
      * @see com.fasterxml.jackson.annotation.JsonCreator
@@ -415,11 +439,11 @@ public class TheClassExample<I, E extends TheClassExample<I, E>> implements Seri
     /**
      * <code>theMethodExample</code>
      * <p>the method example method.</p>
-     * @param param1 {@link Integer} <p>the param 1 parameter is <code>Integer</code> type.</p>
-     * @param param2 {@link String} <p>the param 2 parameter is <code>String</code> type.</p>
-     * @param param3 {@link String} <p>the param 3 parameter is <code>String</code> type.</p>
-     * @return {@link String} <p>the method example return object is <code>String</code> type.</p>
-     * @throws RestException {@link RestException} <p>the rest exception is <code>RestException</code> type.</p>
+     * @param param1 {@link java.lang.Integer} <p>the param 1 parameter is <code>Integer</code> type.</p>
+     * @param param2 {@link java.lang.String} <p>the param 2 parameter is <code>String</code> type.</p>
+     * @param param3 {@link java.lang.String} <p>the param 3 parameter is <code>String</code> type.</p>
+     * @return {@link java.lang.String} <p>the method example return object is <code>String</code> type.</p>
+     * @throws RestException {@link io.github.nichetoolkit.rest.RestException} <p>the rest exception is <code>RestException</code> type.</p>
      * @see java.lang.Integer
      * @see org.springframework.lang.Nullable
      * @see java.lang.String
@@ -434,9 +458,9 @@ public class TheClassExample<I, E extends TheClassExample<I, E>> implements Seri
     /**
      * <code>theVoidMethodExample</code>
      * <p>the void method example method.</p>
-     * @param param1 {@link Integer} <p>the param 1 parameter is <code>Integer</code> type.</p>
-     * @param params {@link String} <p>the params parameter is <code>String</code> type.</p>
-     * @throws RestException {@link RestException} <p>the rest exception is <code>RestException</code> type.</p>
+     * @param param1 {@link java.lang.Integer} <p>the param 1 parameter is <code>Integer</code> type.</p>
+     * @param params {@link java.lang.String} <p>the params parameter is <code>String</code> type.</p>
+     * @throws RestException {@link io.github.nichetoolkit.rest.RestException} <p>the rest exception is <code>RestException</code> type.</p>
      * @see java.lang.Integer
      * @see org.springframework.lang.Nullable
      * @see java.lang.String
@@ -448,6 +472,24 @@ public class TheClassExample<I, E extends TheClassExample<I, E>> implements Seri
     @Deprecated
     public void theVoidMethodExample(@Nullable Integer param1, @NonNull String... params) throws RestException {
     }
+
+    /**
+     * <code>theMethodExample</code>
+     * <p>the method example method.</p>
+     * @param param1 {@link java.lang.Integer} <p>the param 1 parameter is <code>Integer</code> type.</p>
+     * @param params int <p>the params parameter is <code>int</code> type.</p>
+     * @return int <p>the method example return object is <code>int</code> type.</p>
+     * @throws RestException {@link io.github.nichetoolkit.rest.RestException} <p>the rest exception is <code>RestException</code> type.</p>
+     * @see java.lang.Integer
+     * @see org.springframework.lang.Nullable
+     * @see org.springframework.lang.NonNull
+     * @see io.github.nichetoolkit.rest.RestException
+     */
+    @NonNull
+    public int[] theMethodExample(@Nullable Integer param1, @NonNull int... params) throws RestException {
+        return new int[0];
+    }
+
 }
 
 ```
