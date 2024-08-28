@@ -1,6 +1,4 @@
 
-# The IDEA Javadoc Plugin Template
-
 Intellij-Javadocs: https://tsergey.github.io/intellij-javadocs/
 
 Intellij-Javadocs Wiki: https://github.com/tsergey/intellij-javadocs/wiki
