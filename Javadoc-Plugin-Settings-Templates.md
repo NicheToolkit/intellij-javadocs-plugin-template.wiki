@@ -337,3 +337,714 @@
  * @since Jdk1.8 \n
  */
 ```
+
+
+# Constructor Level
+
+- Regexp
+```regexp
+.+
+```
+- Template
+```java
+/**\n
+ * <code>${element.name}</code>\n
+ * Instantiates a new ${name?lower_case}.\n
+ * \n
+ <#-- the method deprecated annotation --> 
+ <#if element.isDeprecated()>
+    * @deprecated <p>the ${element.name} method has be deprecated.</p>\n
+</#if>
+ * \n
+<#-- the trim function is to trim the string of name --> 
+<#function trim name>
+    <#if name?contains("<")>
+        <#return name?keep_before("<")>
+    <#elseif name?contains("[")>
+        <#return name?keep_before("[")>
+    <#elseif name?contains("...")>
+        <#return name?keep_before("...")>    
+    <#else>
+        <#return name>
+    </#if>
+</#function>
+ * \n
+<#-- the method see global variable --> 
+<#-- the value of default is the method parent class qualified name --> 
+<#assign methodSees = trim(element.parent.qualifiedName)> 
+ * \n
+<#-- the method parameters --> 
+<#if element.parameterList.parameters?has_content>
+    <#list element.parameterList.parameters as parameter>
+        <#assign parameterType = parameter.type>
+        <#assign presentableName = trim(parameterType.presentableText)>
+        <#assign canonicalName = trim(parameterType.canonicalText)>         
+        * @param ${parameter.name} {@link ${canonicalName}} <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
+        <#if !methodSees?contains(canonicalName)> 
+            <#assign methodSees = methodSees + canonicalName>
+            <#if canonicalName?contains(".")>
+                * @see ${canonicalName}  \n 
+            </#if>
+        </#if>
+        <#-- the parameter annotation types -->
+        <#if parameter.getAnnotations()?has_content>
+            <#list parameter.getAnnotations() as annotation>
+                <#assign qualifiedName = trim(annotation.qualifiedName)> 
+                <#if !methodSees?contains(qualifiedName)> 
+                    <#assign methodSees = methodSees + qualifiedName>        
+                    * @see ${qualifiedName} \n
+                </#if>
+            </#list>
+        </#if>
+    </#list>
+</#if>
+ * \n
+<#-- the method annotation types -->
+<#if element.getAnnotations()?has_content>
+    <#list element.getAnnotations() as annotation>
+        <#assign qualifiedName = trim(annotation.qualifiedName)> 
+        <#if !methodSees?contains(qualifiedName)> 
+            <#assign methodSees = methodSees + qualifiedName>            
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+* \n
+<#-- the method throws exceptions -->
+<#if element.throwsList.referenceElements?has_content> 
+    <#list element.throwsList.referenceElements as exception>
+        <#assign referenceName = trim(exception.referenceName)>
+        <#assign qualifiedName = trim(exception.qualifiedName)>         
+        * @throws ${referenceName} {@link ${qualifiedName}} <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+        <#if !methodSees?contains(qualifiedName)> 
+            <#assign methodSees = methodSees + qualifiedName>   
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+*/
+```
+
+# Method Level
+
+<!-- getter方法检测模板 -->
+## Getters Template
+
+- Regexp
+```regexp
+^.*(public|protected|private)*\s*.*(\w(\s*<.+>)*)+\s+get\w+\s*\(.*\).+
+```
+- Template
+```java
+/**\n
+ * <code>${element.name}</code>\n
+ * <p>the ${partName?lower_case} getter method.</p>\n
+ * \n
+ <#-- the method deprecated annotation --> 
+ <#if element.isDeprecated()>
+    * @deprecated <p>the ${element.name} method has be deprecated.</p>\n
+</#if>
+ * \n
+<#-- the trim function is to trim the string of name --> 
+<#function trim name>
+    <#if name?contains("<")>
+        <#return name?keep_before("<")>
+    <#elseif name?contains("[")>
+        <#return name?keep_before("[")>
+    <#elseif name?contains("...")>
+        <#return name?keep_before("...")>    
+    <#else>
+        <#return name>
+    </#if>
+</#function>
+ * \n
+<#-- the method see global variable --> 
+<#-- the value of default is the method parent class qualified name --> 
+<#assign methodSees = trim(element.parent.qualifiedName)> 
+ * \n
+<#-- the method generic type parameters --> 
+<#if element.typeParameters?has_content>
+    <#list element.typeParameters as parameter>
+        * @param <${parameter.name}> 
+        <#if parameter.extendsListTypes?has_content>
+            <#list parameter.extendsListTypes as extendType>
+                <#assign rawType = extendType.rawType()> 
+                <#assign presentableName = trim(rawType.presentableText)> 
+                <#assign canonicalName = trim(rawType.canonicalText)>  
+                {@link ${canonicalName}} <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                <#if !methodSees?contains(canonicalName)> 
+                    <#assign methodSees = methodSees + canonicalName>
+                    * @see ${canonicalName}  \n 
+                </#if>
+            </#list>
+        <#else>
+            {@link java.lang.Object} <p>the parameter can be of any type.</p> \n
+        </#if>
+    </#list>
+</#if>
+ * \n
+<#-- the method parameters --> 
+<#if element.parameterList.parameters?has_content>
+    <#list element.parameterList.parameters as parameter>
+        <#assign parameterType = parameter.type>
+        <#assign presentableName = trim(parameterType.presentableText)>
+        <#assign canonicalName = trim(parameterType.canonicalText)>         
+        * @param ${parameter.name} {@link ${canonicalName}} <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
+        <#if !methodSees?contains(canonicalName)> 
+            <#assign methodSees = methodSees + canonicalName>
+            <#if canonicalName?contains(".")>
+                * @see ${canonicalName}  \n 
+            </#if>
+        </#if>
+        <#-- the parameter annotation types -->
+        <#if parameter.getAnnotations()?has_content>
+            <#list parameter.getAnnotations() as annotation>
+                <#assign qualifiedName = trim(annotation.qualifiedName)> 
+                <#if !methodSees?contains(qualifiedName)> 
+                    <#assign methodSees = methodSees + qualifiedName>        
+                    * @see ${qualifiedName} \n
+                </#if>
+            </#list>
+        </#if>
+    </#list>
+</#if>
+ * \n
+<#-- the method return type -->
+<#if isNotVoid>
+    <#assign returnType = element.returnType> 
+    <#assign presentableName = trim(returnType.presentableText)>
+    <#assign canonicalName = trim(returnType.canonicalText)>
+    * @return {@link ${canonicalName}} <p>the ${partName} return object is <code>${presentableName}</code> type.</p> \n
+    <#if !methodSees?contains(canonicalName)> 
+        <#assign methodSees = methodSees + canonicalName>  
+        <#if canonicalName?contains(".")>
+            * @see ${canonicalName} \n
+        </#if>
+    </#if>
+</#if>
+ * \n
+<#-- the method annotation types -->
+<#if element.getAnnotations()?has_content>
+    <#list element.getAnnotations() as annotation>
+        <#assign qualifiedName = trim(annotation.qualifiedName)> 
+        <#if !methodSees?contains(qualifiedName)> 
+            <#assign methodSees = methodSees + qualifiedName>            
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+* \n
+<#-- the method throws exceptions -->
+<#if element.throwsList.referenceElements?has_content> 
+    <#list element.throwsList.referenceElements as exception>
+        <#assign referenceName = trim(exception.referenceName)>
+        <#assign qualifiedName = trim(exception.qualifiedName)>         
+        * @throws ${referenceName} {@link ${qualifiedName}} <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+        <#if !methodSees?contains(qualifiedName)> 
+            <#assign methodSees = methodSees + qualifiedName>   
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+*/
+```
+
+<!-- setter方法检测模板 -->
+## Setters Template
+
+- Regexp
+```regexp
+^.*(public|protected|private)*\s*.*(void|\w(\s*<.+>)*)+\s+set\w+\s*\(.*\).+
+```
+- Template
+```java
+/**\n
+ * <code>${element.name}</code>\n
+ * <p>the ${partName?lower_case} setter method.</p>\n
+ * \n
+ <#-- the method deprecated annotation --> 
+ <#if element.isDeprecated()>
+    * @deprecated <p>the ${element.name} method has be deprecated.</p>\n
+</#if>
+ * \n
+<#-- the trim function is to trim the string of name --> 
+<#function trim name>
+    <#if name?contains("<")>
+        <#return name?keep_before("<")>
+    <#elseif name?contains("[")>
+        <#return name?keep_before("[")>
+    <#elseif name?contains("...")>
+        <#return name?keep_before("...")>    
+    <#else>
+        <#return name>
+    </#if>
+</#function>
+ * \n
+<#-- the method see global variable --> 
+<#-- the value of default is the method parent class qualified name --> 
+<#assign methodSees = trim(element.parent.qualifiedName)> 
+ * \n
+<#-- the method generic type parameters --> 
+<#if element.typeParameters?has_content>
+    <#list element.typeParameters as parameter>
+        * @param <${parameter.name}> 
+        <#if parameter.extendsListTypes?has_content>
+            <#list parameter.extendsListTypes as extendType>
+                <#assign rawType = extendType.rawType()> 
+                <#assign presentableName = trim(rawType.presentableText)> 
+                <#assign canonicalName = trim(rawType.canonicalText)>  
+                {@link ${canonicalName}} <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                <#if !methodSees?contains(canonicalName)> 
+                    <#assign methodSees = methodSees + canonicalName>
+                    * @see ${canonicalName}  \n 
+                </#if>
+            </#list>
+        <#else>
+            {@link java.lang.Object} <p>the parameter can be of any type.</p> \n
+        </#if>
+    </#list>
+</#if>
+ * \n
+<#-- the method parameters --> 
+<#if element.parameterList.parameters?has_content>
+    <#list element.parameterList.parameters as parameter>
+        <#assign parameterType = parameter.type>
+        <#assign presentableName = trim(parameterType.presentableText)>
+        <#assign canonicalName = trim(parameterType.canonicalText)>         
+        * @param ${parameter.name} {@link ${canonicalName}} <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
+        <#if !methodSees?contains(canonicalName)> 
+            <#assign methodSees = methodSees + canonicalName>
+            <#if canonicalName?contains(".")>
+                * @see ${canonicalName}  \n 
+            </#if>
+        </#if>
+        <#-- the parameter annotation types -->
+        <#if parameter.getAnnotations()?has_content>
+            <#list parameter.getAnnotations() as annotation>
+                <#assign qualifiedName = trim(annotation.qualifiedName)> 
+                <#if !methodSees?contains(qualifiedName)> 
+                    <#assign methodSees = methodSees + qualifiedName>        
+                    * @see ${qualifiedName} \n
+                </#if>
+            </#list>
+        </#if>
+    </#list>
+</#if>
+ * \n
+<#-- the method return type -->
+<#if isNotVoid>
+    <#assign returnType = element.returnType> 
+    <#assign presentableName = trim(returnType.presentableText)>
+    <#assign canonicalName = trim(returnType.canonicalText)>
+    * @return {@link ${canonicalName}} <p>the ${partName} return object is <code>${presentableName}</code> type.</p> \n
+    <#if !methodSees?contains(canonicalName)> 
+        <#assign methodSees = methodSees + canonicalName>  
+        <#if canonicalName?contains(".")>
+            * @see ${canonicalName} \n
+        </#if>
+    </#if>
+</#if>
+ * \n
+<#-- the method annotation types -->
+<#if element.getAnnotations()?has_content>
+    <#list element.getAnnotations() as annotation>
+        <#assign qualifiedName = trim(annotation.qualifiedName)> 
+        <#if !methodSees?contains(qualifiedName)> 
+            <#assign methodSees = methodSees + qualifiedName>            
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+* \n
+<#-- the method throws exceptions -->
+<#if element.throwsList.referenceElements?has_content> 
+    <#list element.throwsList.referenceElements as exception>
+        <#assign referenceName = trim(exception.referenceName)>
+        <#assign qualifiedName = trim(exception.qualifiedName)>         
+        * @throws ${referenceName} {@link ${qualifiedName}} <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+        <#if !methodSees?contains(qualifiedName)> 
+            <#assign methodSees = methodSees + qualifiedName>   
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+*/
+```
+
+<!-- main方法检测模板 -->
+## Main Template
+
+- Regexp
+```regexp
+^.*((public\s+static)|(static\s+public))\s+void\s+main\s*\(\s*String\s*(\[\s*\]|\.\.\.)\s+\w+\s*\).+
+```
+- Template
+```java
+/**\n
+ * <code>${element.name}</code>\n
+ * <p>The entry point of application.</p>\n
+ * \n
+ <#-- the method deprecated annotation --> 
+ <#if element.isDeprecated()>
+    * @deprecated <p>the ${element.name} method has be deprecated.</p>\n
+</#if>
+ * \n
+<#-- the trim function is to trim the string of name --> 
+<#function trim name>
+    <#if name?contains("<")>
+        <#return name?keep_before("<")>
+    <#elseif name?contains("[")>
+        <#return name?keep_before("[")>
+    <#elseif name?contains("...")>
+        <#return name?keep_before("...")>    
+    <#else>
+        <#return name>
+    </#if>
+</#function>
+ * \n
+<#-- the method see global variable --> 
+<#-- the value of default is the method parent class qualified name --> 
+<#assign methodSees = trim(element.parent.qualifiedName)> 
+ * \n
+<#-- the method parameters -->
+<#if element.parameterList.parameters?has_content>
+    * @param ${element.parameterList.parameters[0].name} {@link java.lang.String} <p>the input arguments.<p>\n
+    * @see java.lang.String  \n 
+</#if>   
+ * \n
+<#-- the method annotation types -->
+<#if element.getAnnotations()?has_content>
+    <#list element.getAnnotations() as annotation>
+        <#assign qualifiedName = trim(annotation.qualifiedName)> 
+        <#if !methodSees?contains(qualifiedName)> 
+            <#assign methodSees = methodSees + qualifiedName>            
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+* \n
+<#-- the method throws exceptions -->
+<#if element.throwsList.referenceElements?has_content> 
+    <#list element.throwsList.referenceElements as exception>
+        <#assign referenceName = trim(exception.referenceName)>
+        <#assign qualifiedName = trim(exception.qualifiedName)>         
+        * @throws ${referenceName} {@link ${qualifiedName}} <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+        <#if !methodSees?contains(qualifiedName)> 
+            <#assign methodSees = methodSees + qualifiedName>   
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+*/
+```
+
+
+<!-- other方法检测模板 -->
+## Other Template
+
+- Regexp
+```regexp
+.+
+```
+- Template
+```java
+/**\n
+ * <code>${element.name}</code>\n
+ * <p>the ${partName?lower_case} method.</p>\n
+ * \n
+ <#-- the method deprecated annotation --> 
+ <#if element.isDeprecated()>
+    * @deprecated <p>the ${element.name} method has be deprecated.</p>\n
+</#if>
+ * \n
+<#-- the trim function is to trim the string of name --> 
+<#function trim name>
+    <#if name?contains("<")>
+        <#return name?keep_before("<")>
+    <#elseif name?contains("[")>
+        <#return name?keep_before("[")>
+    <#elseif name?contains("...")>
+        <#return name?keep_before("...")>    
+    <#else>
+        <#return name>
+    </#if>
+</#function>
+ * \n
+<#-- the method see global variable --> 
+<#-- the value of default is the method parent class qualified name --> 
+<#assign methodSees = trim(element.parent.qualifiedName)> 
+ * \n
+<#-- the method generic type parameters --> 
+<#if element.typeParameters?has_content>
+    <#list element.typeParameters as parameter>
+        * @param <${parameter.name}> 
+        <#if parameter.extendsListTypes?has_content>
+            <#list parameter.extendsListTypes as extendType>
+                <#assign rawType = extendType.rawType()>
+                <#assign presentableName = trim(rawType.presentableText)>
+                <#assign canonicalName = trim(rawType.canonicalText)>  
+                {@link ${canonicalName}} <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                <#if !methodSees?contains(canonicalName)> 
+                    <#assign methodSees = methodSees + canonicalName>
+                    * @see ${canonicalName}  \n 
+                </#if>
+            </#list>
+        <#else>
+            {@link java.lang.Object} <p>the parameter can be of any type.</p> \n
+        </#if>
+    </#list>
+</#if>
+ * \n
+<#-- the method parameters --> 
+<#if element.parameterList.parameters?has_content>
+    <#list element.parameterList.parameters as parameter>
+        <#assign parameterType = parameter.type>
+        <#assign presentableName = trim(parameterType.presentableText)>
+        <#assign canonicalName = trim(parameterType.canonicalText)>         
+        * @param ${parameter.name} {@link ${canonicalName}} <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
+        <#if !methodSees?contains(canonicalName)> 
+            <#assign methodSees = methodSees + canonicalName>
+            <#if canonicalName?contains(".")>
+                * @see ${canonicalName}  \n 
+            </#if>
+        </#if>
+        <#-- the parameter annotation types -->
+        <#if parameter.getAnnotations()?has_content>
+            <#list parameter.getAnnotations() as annotation>
+                <#assign qualifiedName = trim(annotation.qualifiedName)> 
+                <#if !methodSees?contains(qualifiedName)> 
+                    <#assign methodSees = methodSees + qualifiedName>        
+                    * @see ${qualifiedName} \n
+                </#if>
+            </#list>
+        </#if>
+    </#list>
+</#if>
+ * \n
+<#-- the method return type -->
+<#if isNotVoid>
+    <#assign returnType = element.returnType> 
+    <#assign presentableName = trim(returnType.presentableText)>
+    <#assign canonicalName = trim(returnType.canonicalText)>
+    * @return {@link ${canonicalName}} <p>the ${partName} return object is <code>${presentableName}</code> type.</p> \n
+    <#if !methodSees?contains(canonicalName)> 
+        <#assign methodSees = methodSees + canonicalName>  
+        <#if canonicalName?contains(".")>
+            * @see ${canonicalName} \n
+        </#if>
+    </#if>
+</#if>
+ * \n
+<#-- the method annotation types -->
+<#if element.getAnnotations()?has_content>
+    <#list element.getAnnotations() as annotation>
+        <#assign qualifiedName = trim(annotation.qualifiedName)> 
+        <#if !methodSees?contains(qualifiedName)> 
+            <#assign methodSees = methodSees + qualifiedName>            
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+* \n
+<#-- the method throws exceptions -->
+<#if element.throwsList.referenceElements?has_content> 
+    <#list element.throwsList.referenceElements as exception>
+        <#assign referenceName = trim(exception.referenceName)>
+        <#assign qualifiedName = trim(exception.qualifiedName)>         
+        * @throws ${referenceName} {@link ${qualifiedName}} <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+        <#if !methodSees?contains(qualifiedName)> 
+            <#assign methodSees = methodSees + qualifiedName>   
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+*/
+```
+
+# Field Level
+
+<!-- static字段检测模板 -->
+## Static Template
+
+- Regexp
+```regexp
+^.*(public|protected|private)*.+static.*(\w\s\w)+.+
+```
+- Template
+```java
+/**\n
+<#-- the trim function is to trim the string of name --> 
+<#function trim name>
+    <#if name?contains("<")>
+        <#return name?keep_before("<")>
+    <#elseif name?contains("[")>
+        <#return name?keep_before("[")>
+    <#elseif name?contains("...")>
+        <#return name?keep_before("...")>    
+    <#else>
+        <#return name>
+    </#if>
+</#function>
+ * \n
+<#-- the field see global variable --> 
+<#-- the value of default is the field parent class qualified name --> 
+<#assign fieldSees = trim(element.parent.qualifiedName)> 
+ * \n
+<#assign fieldType = element.type> 
+<#assign canonicalName = trim(fieldType.canonicalText)>
+ * <code>${element.name}</code>\n
+ * {@link ${canonicalName}} <p>the constant <code>${element.name}</code> field.</p>\n
+ * \n
+ <#-- the field deprecated annotation --> 
+<#if element.isDeprecated()>
+    * @deprecated <p>the <code>${element.name}</code> field has be deprecated.</p>\n
+</#if>
+ * \n 
+<#-- the field type --> 
+<#if !fieldSees?contains(canonicalName)> 
+    <#assign fieldSees = fieldSees + canonicalName>
+    <#if canonicalName?contains(".")>
+        * @see ${canonicalName}  \n 
+    </#if>
+</#if>          
+ * \n
+<#-- the field annotation types -->
+<#if element.getAnnotations()?has_content>
+    <#list element.getAnnotations() as annotation>
+        <#assign qualifiedName = trim(annotation.qualifiedName)> 
+        <#if !fieldSees?contains(qualifiedName)> 
+            <#assign fieldSees = fieldSees + qualifiedName>        
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+*/
+```
+
+
+<!-- 字段检测模板 -->
+## Interface Field Template
+
+- Regexp
+```regexp
+^.*(public|protected|private)*.*(\w\s\w)+.+
+```
+- Template
+```java
+/**\n
+<#-- the trim function is to trim the string of name --> 
+<#function trim name>
+    <#if name?contains("<")>
+        <#return name?keep_before("<")>
+    <#elseif name?contains("[")>
+        <#return name?keep_before("[")>
+    <#elseif name?contains("...")>
+        <#return name?keep_before("...")>    
+    <#else>
+        <#return name>
+    </#if>
+</#function>
+ * \n
+<#-- the field see global variable --> 
+<#-- the value of default is the field parent class qualified name --> 
+<#assign fieldSees = trim(element.parent.qualifiedName)> 
+ * \n
+<#assign fieldType = element.type> 
+<#assign canonicalName = trim(fieldType.canonicalText)>
+ * <code>${element.name}</code>\n
+ <#if element.parent.isInterface()>
+    * {@link ${canonicalName}} <p>the constant <code>${element.name}</code> field.</p>\n
+ <#else>
+    * {@link ${canonicalName}} <p>the <code>${element.name}</code> field.</p>\n
+ </#if>
+ * \n
+ <#-- the field deprecated annotation --> 
+<#if element.isDeprecated()>
+    * @deprecated <p>the <code>${element.name}</code> field has be deprecated.</p>\n
+</#if>
+ * \n 
+<#-- the field type --> 
+<#if !fieldSees?contains(canonicalName)> 
+    <#assign fieldSees = fieldSees + canonicalName>
+    <#if canonicalName?contains(".")>
+        * @see ${canonicalName}  \n 
+    </#if>
+</#if>          
+ * \n
+<#-- the field annotation types -->
+<#if element.getAnnotations()?has_content>
+    <#list element.getAnnotations() as annotation>
+        <#assign qualifiedName = trim(annotation.qualifiedName)> 
+        <#if !fieldSees?contains(qualifiedName)> 
+            <#assign fieldSees = fieldSees + qualifiedName>        
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+*/
+```
+
+
+<!-- 字段检测模板 -->
+## Enum Field Template
+
+- Regexp
+```regexp
+.+
+```
+- Template
+```java
+/**\n
+<#-- the trim function is to trim the string of name --> 
+<#function trim name>
+    <#if name?contains("<")>
+        <#return name?keep_before("<")>
+    <#elseif name?contains("[")>
+        <#return name?keep_before("[")>
+    <#elseif name?contains("...")>
+        <#return name?keep_before("...")>    
+    <#else>
+        <#return name>
+    </#if>
+</#function>
+ * \n
+<#-- the field see global variable --> 
+<#-- the value of default is the field parent class qualified name --> 
+<#assign fieldSees = trim(element.parent.qualifiedName)> 
+ * \n
+<#assign fieldType = element.type> 
+<#assign canonicalName = trim(fieldType.canonicalText)>
+ * <code>${element.name}</code>\n
+ <#if element.parent.isInterface()>
+    * {@link ${canonicalName}} <p>the constant <code>${element.name}</code> field.</p>\n
+ <#elseif element.parent.isEnum()>
+    * <p>the ${name} ${typeName} field.</p>\n
+ <#else>
+    * <p>the ${name} field.</p>\n 
+ </#if>
+ * \n
+ <#-- the field deprecated annotation --> 
+<#if element.isDeprecated()>
+    * @deprecated <p>the <code>${element.name}</code> field has be deprecated.</p>\n
+</#if>
+ * \n
+<#-- the field type --> 
+<#if !fieldSees?contains(canonicalName)> 
+    <#assign fieldSees = fieldSees + canonicalName>
+    <#if canonicalName?contains(".")>
+        * @see ${canonicalName}  \n 
+    </#if>
+</#if>          
+ * \n
+<#-- the field annotation types -->
+<#if element.getAnnotations()?has_content>
+    <#list element.getAnnotations() as annotation>
+        <#assign qualifiedName = trim(annotation.qualifiedName)> 
+        <#if !fieldSees?contains(qualifiedName)> 
+            <#assign fieldSees = fieldSees + qualifiedName>        
+            * @see ${qualifiedName} \n
+        </#if>
+    </#list>
+</#if>
+*/
+```
