@@ -10,7 +10,7 @@
 - Template
 ```java
 /**\n
- * <code>${element.getName()}</code>\n
+ * <code>${element.name}</code>\n
  * <p>The type ${name?lower_case} interface.</p>\n
  * \n
  <#-- the interface deprecated annotation --> 
@@ -44,7 +44,12 @@
                 <#assign rawType = extendType.rawType()> 
                 <#assign presentableName = trim(rawType.presentableText)> 
                 <#assign canonicalName = trim(rawType.canonicalText)> 
-                {@link ${canonicalName}} <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                <#if canonicalName?contains(".")>
+                    {@link ${canonicalName}}
+                <#else> 
+                    ${canonicalName}
+                </#if>
+                 <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
                 <#if !classSees?contains(canonicalName)> 
                     <#assign classSees = classSees + canonicalName>
                     * @see ${canonicalName}  \n 
@@ -82,6 +87,7 @@
  * @since Jdk1.8 \n
  */
 ```
+
 <!-- 枚举 检测模板 -->
 ## Enum Template
 
@@ -188,7 +194,12 @@
                 <#assign rawType = extendType.rawType()> 
                 <#assign presentableName = trim(rawType.presentableText)> 
                 <#assign canonicalName = trim(rawType.canonicalText)> 
-                {@link ${canonicalName}} <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                <#if canonicalName?contains(".")>
+                    {@link ${canonicalName}}
+                <#else> 
+                    ${canonicalName}
+                </#if>
+                 <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
                 <#if !classSees?contains(canonicalName)> 
                     <#assign classSees = classSees + canonicalName>
                     * @see ${canonicalName}  \n 
@@ -288,7 +299,12 @@
                 <#assign rawType = extendType.rawType()> 
                 <#assign presentableName = trim(rawType.presentableText)> 
                 <#assign canonicalName = trim(rawType.canonicalText)> 
-                {@link ${canonicalName}} <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                <#if canonicalName?contains(".")>
+                    {@link ${canonicalName}}
+                <#else> 
+                    ${canonicalName}
+                </#if>
+                 <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
                 <#if !classSees?contains(canonicalName)> 
                     <#assign classSees = classSees + canonicalName>
                     * @see ${canonicalName}  \n 
@@ -338,7 +354,6 @@
  */
 ```
 
-
 # Constructor Level
 
 - Regexp
@@ -379,7 +394,13 @@
         <#assign parameterType = parameter.type>
         <#assign presentableName = trim(parameterType.presentableText)>
         <#assign canonicalName = trim(parameterType.canonicalText)>         
-        * @param ${parameter.name} {@link ${canonicalName}} <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
+        * @param ${parameter.name} 
+        <#if canonicalName?contains(".")>
+            {@link ${canonicalName}}
+        <#else> 
+            ${canonicalName}
+        </#if>
+         <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
         <#if !methodSees?contains(canonicalName)> 
             <#assign methodSees = methodSees + canonicalName>
             <#if canonicalName?contains(".")>
@@ -415,7 +436,13 @@
     <#list element.throwsList.referenceElements as exception>
         <#assign referenceName = trim(exception.referenceName)>
         <#assign qualifiedName = trim(exception.qualifiedName)>         
-        * @throws ${referenceName} {@link ${qualifiedName}} <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+        * @throws ${referenceName}  
+        <#if qualifiedName?contains(".")>
+            {@link ${qualifiedName}}
+        <#else> 
+            ${qualifiedName}
+        </#if>
+         <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
         <#if !methodSees?contains(qualifiedName)> 
             <#assign methodSees = methodSees + qualifiedName>   
             * @see ${qualifiedName} \n
@@ -471,7 +498,12 @@
                 <#assign rawType = extendType.rawType()> 
                 <#assign presentableName = trim(rawType.presentableText)> 
                 <#assign canonicalName = trim(rawType.canonicalText)>  
-                {@link ${canonicalName}} <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                <#if canonicalName?contains(".")>
+                    {@link ${canonicalName}}
+                <#else> 
+                    ${canonicalName}
+                </#if>
+                 <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
                 <#if !methodSees?contains(canonicalName)> 
                     <#assign methodSees = methodSees + canonicalName>
                     * @see ${canonicalName}  \n 
@@ -489,7 +521,13 @@
         <#assign parameterType = parameter.type>
         <#assign presentableName = trim(parameterType.presentableText)>
         <#assign canonicalName = trim(parameterType.canonicalText)>         
-        * @param ${parameter.name} {@link ${canonicalName}} <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
+        * @param ${parameter.name}  
+        <#if canonicalName?contains(".")>
+            {@link ${canonicalName}}
+        <#else> 
+            ${canonicalName}
+        </#if>
+         <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
         <#if !methodSees?contains(canonicalName)> 
             <#assign methodSees = methodSees + canonicalName>
             <#if canonicalName?contains(".")>
@@ -514,7 +552,13 @@
     <#assign returnType = element.returnType> 
     <#assign presentableName = trim(returnType.presentableText)>
     <#assign canonicalName = trim(returnType.canonicalText)>
-    * @return {@link ${canonicalName}} <p>the ${partName} return object is <code>${presentableName}</code> type.</p> \n
+    * @return 
+    <#if canonicalName?contains(".")>
+        {@link ${canonicalName}}
+    <#else> 
+        ${canonicalName}
+    </#if>
+     <p>the ${partName} return object is <code>${presentableName}</code> type.</p> \n
     <#if !methodSees?contains(canonicalName)> 
         <#assign methodSees = methodSees + canonicalName>  
         <#if canonicalName?contains(".")>
@@ -539,7 +583,13 @@
     <#list element.throwsList.referenceElements as exception>
         <#assign referenceName = trim(exception.referenceName)>
         <#assign qualifiedName = trim(exception.qualifiedName)>         
-        * @throws ${referenceName} {@link ${qualifiedName}} <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+        * @throws ${referenceName}                 
+        <#if qualifiedName?contains(".")>
+            {@link ${qualifiedName}}
+        <#else> 
+            ${qualifiedName}
+        </#if>
+         <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
         <#if !methodSees?contains(qualifiedName)> 
             <#assign methodSees = methodSees + qualifiedName>   
             * @see ${qualifiedName} \n
@@ -593,7 +643,12 @@
                 <#assign rawType = extendType.rawType()> 
                 <#assign presentableName = trim(rawType.presentableText)> 
                 <#assign canonicalName = trim(rawType.canonicalText)>  
-                {@link ${canonicalName}} <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                <#if canonicalName?contains(".")>
+                    {@link ${canonicalName}}
+                <#else> 
+                    ${canonicalName}
+                </#if>
+                 <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
                 <#if !methodSees?contains(canonicalName)> 
                     <#assign methodSees = methodSees + canonicalName>
                     * @see ${canonicalName}  \n 
@@ -611,7 +666,13 @@
         <#assign parameterType = parameter.type>
         <#assign presentableName = trim(parameterType.presentableText)>
         <#assign canonicalName = trim(parameterType.canonicalText)>         
-        * @param ${parameter.name} {@link ${canonicalName}} <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
+        * @param ${parameter.name} 
+        <#if canonicalName?contains(".")>
+            {@link ${canonicalName}}
+        <#else> 
+            ${canonicalName}
+        </#if>
+         <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
         <#if !methodSees?contains(canonicalName)> 
             <#assign methodSees = methodSees + canonicalName>
             <#if canonicalName?contains(".")>
@@ -636,7 +697,13 @@
     <#assign returnType = element.returnType> 
     <#assign presentableName = trim(returnType.presentableText)>
     <#assign canonicalName = trim(returnType.canonicalText)>
-    * @return {@link ${canonicalName}} <p>the ${partName} return object is <code>${presentableName}</code> type.</p> \n
+    * @return 
+    <#if canonicalName?contains(".")>
+        {@link ${canonicalName}}
+    <#else> 
+        ${canonicalName}
+    </#if>
+     <p>the ${partName} return object is <code>${presentableName}</code> type.</p> \n
     <#if !methodSees?contains(canonicalName)> 
         <#assign methodSees = methodSees + canonicalName>  
         <#if canonicalName?contains(".")>
@@ -661,7 +728,13 @@
     <#list element.throwsList.referenceElements as exception>
         <#assign referenceName = trim(exception.referenceName)>
         <#assign qualifiedName = trim(exception.qualifiedName)>         
-        * @throws ${referenceName} {@link ${qualifiedName}} <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+        * @throws ${referenceName} 
+        <#if qualifiedName?contains(".")>
+            {@link ${qualifiedName}}
+        <#else> 
+            ${qualifiedName}
+        </#if>
+         <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
         <#if !methodSees?contains(qualifiedName)> 
             <#assign methodSees = methodSees + qualifiedName>   
             * @see ${qualifiedName} \n
@@ -728,7 +801,13 @@
     <#list element.throwsList.referenceElements as exception>
         <#assign referenceName = trim(exception.referenceName)>
         <#assign qualifiedName = trim(exception.qualifiedName)>         
-        * @throws ${referenceName} {@link ${qualifiedName}} <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+        * @throws ${referenceName} 
+        <#if qualifiedName?contains(".")>
+            {@link ${qualifiedName}}
+        <#else> 
+            ${qualifiedName}
+        </#if>
+         <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
         <#if !methodSees?contains(qualifiedName)> 
             <#assign methodSees = methodSees + qualifiedName>   
             * @see ${qualifiedName} \n
@@ -783,7 +862,12 @@
                 <#assign rawType = extendType.rawType()>
                 <#assign presentableName = trim(rawType.presentableText)>
                 <#assign canonicalName = trim(rawType.canonicalText)>  
-                {@link ${canonicalName}} <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                <#if canonicalName?contains(".")>
+                    {@link ${canonicalName}}
+                <#else> 
+                    ${canonicalName}
+                </#if>
+                 <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
                 <#if !methodSees?contains(canonicalName)> 
                     <#assign methodSees = methodSees + canonicalName>
                     * @see ${canonicalName}  \n 
@@ -801,7 +885,13 @@
         <#assign parameterType = parameter.type>
         <#assign presentableName = trim(parameterType.presentableText)>
         <#assign canonicalName = trim(parameterType.canonicalText)>         
-        * @param ${parameter.name} {@link ${canonicalName}} <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
+        * @param ${parameter.name} 
+        <#if canonicalName?contains(".")>
+            {@link ${canonicalName}}
+        <#else> 
+            ${canonicalName}
+        </#if>
+         <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
         <#if !methodSees?contains(canonicalName)> 
             <#assign methodSees = methodSees + canonicalName>
             <#if canonicalName?contains(".")>
@@ -826,7 +916,13 @@
     <#assign returnType = element.returnType> 
     <#assign presentableName = trim(returnType.presentableText)>
     <#assign canonicalName = trim(returnType.canonicalText)>
-    * @return {@link ${canonicalName}} <p>the ${partName} return object is <code>${presentableName}</code> type.</p> \n
+    * @return 
+    <#if canonicalName?contains(".")>
+        {@link ${canonicalName}}
+    <#else> 
+        ${canonicalName}
+    </#if>
+     <p>the ${partName} return object is <code>${presentableName}</code> type.</p> \n
     <#if !methodSees?contains(canonicalName)> 
         <#assign methodSees = methodSees + canonicalName>  
         <#if canonicalName?contains(".")>
@@ -851,7 +947,13 @@
     <#list element.throwsList.referenceElements as exception>
         <#assign referenceName = trim(exception.referenceName)>
         <#assign qualifiedName = trim(exception.qualifiedName)>         
-        * @throws ${referenceName} {@link ${qualifiedName}} <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+        * @throws ${referenceName} 
+        <#if qualifiedName?contains(".")>
+            {@link ${qualifiedName}}
+        <#else> 
+            ${qualifiedName}
+        </#if>
+         <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
         <#if !methodSees?contains(qualifiedName)> 
             <#assign methodSees = methodSees + qualifiedName>   
             * @see ${qualifiedName} \n
@@ -893,7 +995,11 @@
 <#assign fieldType = element.type> 
 <#assign canonicalName = trim(fieldType.canonicalText)>
  * <code>${element.name}</code>\n
- * {@link ${canonicalName}} <p>the constant <code>${element.name}</code> field.</p>\n
+<#if canonicalName?contains(".")>
+    * {@link ${canonicalName}} <p>the constant <code>${element.name}</code> field.</p>\n
+<#else> 
+    * <p>the constant <code>${element.name}</code> field.</p>\n
+</#if>
  * \n
  <#-- the field deprecated annotation --> 
 <#if element.isDeprecated()>
@@ -952,10 +1058,18 @@
 <#assign fieldType = element.type> 
 <#assign canonicalName = trim(fieldType.canonicalText)>
  * <code>${element.name}</code>\n
- <#if element.parent.isInterface()>
-    * {@link ${canonicalName}} <p>the constant <code>${element.name}</code> field.</p>\n
+<#if element.parent.isInterface()>
+    <#if canonicalName?contains(".")>
+        * {@link ${canonicalName}} <p>the constant <code>${element.name}</code> field.</p>\n
+    <#else> 
+        * <p>the constant <code>${element.name}</code> field.</p>\n
+    </#if>
  <#else>
-    * {@link ${canonicalName}} <p>the <code>${element.name}</code> field.</p>\n
+    <#if canonicalName?contains(".")>
+        * {@link ${canonicalName}} <p>the <code>${element.name}</code> field.</p>\n
+    <#else> 
+        * <p>the <code>${element.name}</code> field.</p>\n
+    </#if>
  </#if>
  * \n
  <#-- the field deprecated annotation --> 
@@ -1016,7 +1130,11 @@
 <#assign canonicalName = trim(fieldType.canonicalText)>
  * <code>${element.name}</code>\n
  <#if element.parent.isInterface()>
-    * {@link ${canonicalName}} <p>the constant <code>${element.name}</code> field.</p>\n
+    <#if canonicalName?contains(".")>
+        * {@link ${canonicalName}} <p>the constant <code>${element.name}</code> field.</p>\n
+    <#else> 
+        * <p>the constant <code>${element.name}</code> field.</p>\n
+    </#if> 
  <#elseif element.parent.isEnum()>
     * <p>the ${name} ${typeName} field.</p>\n
  <#else>
