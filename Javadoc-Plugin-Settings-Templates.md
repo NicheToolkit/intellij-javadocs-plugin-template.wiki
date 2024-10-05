@@ -15,7 +15,7 @@
  * \n
  <#-- the interface deprecated annotation --> 
  <#if element.isDeprecated()>
-    * @deprecated <p>the ${element.name} interface has be deprecated.</p>\n
+    * @deprecated <p>The ${name?lower_case} interface has be deprecated.</p>\n
 </#if> 
  * \n
 <#-- the trim function is to trim the string of name --> 
@@ -42,21 +42,21 @@
         <#if parameter.extendsListTypes?has_content>
             <#list parameter.extendsListTypes as extendType>
                 <#assign rawType = extendType.rawType()> 
-                <#assign presentableName = trim(rawType.presentableText)> 
-                <#assign canonicalName = trim(rawType.canonicalText)> 
+                <#assign presentableName = trim(rawType.getPresentableText(false))> 
+                <#assign canonicalName = trim(rawType.getCanonicalText(false))> 
                 <#if canonicalName?contains(".")>
                     {@link ${canonicalName}}
                 <#else> 
                     ${canonicalName}
                 </#if>
-                 <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                 <p>The generic parameter is <code>${presentableName}</code> type.</p> \n
                 <#if !classSees?contains(canonicalName)> 
                     <#assign classSees = classSees + canonicalName>
                     * @see ${canonicalName}  \n 
                 </#if>
             </#list>
         <#else>
-            {@link java.lang.Object} <p>the parameter can be of any type.</p> \n
+            {@link java.lang.Object} <p>The parameter can be of any type.</p> \n
         </#if>
     </#list>
 </#if>
@@ -64,7 +64,7 @@
 <#-- the interface extends class types-->
 <#if element.extendsListTypes?has_content>
     <#list element.extendsListTypes as extendType>
-        <#assign canonicalName = trim(extendType.rawType().canonicalText)>        
+        <#assign canonicalName = trim(extendType.rawType().getCanonicalText(false))>        
         <#if !classSees?contains(canonicalName)> 
             <#assign classSees = classSees + canonicalName>                  
             * @see ${canonicalName} \n
@@ -103,7 +103,7 @@
  * \n
  <#-- the enumeration deprecated annotation --> 
  <#if element.isDeprecated()>
-    * @deprecated <p>the ${element.name} enumeration has be deprecated.</p>\n
+    * @deprecated <p>The ${name?lower_case} enumeration has be deprecated.</p>\n
 </#if>
  * \n
 <#-- the trim function is to trim the string of name --> 
@@ -126,7 +126,7 @@
 <#-- the enumeration implements interface types-->
 <#if element.implementsListTypes?has_content>
     <#list element.implementsListTypes as implementType>
-        <#assign canonicalName = trim(implementType.rawType().canonicalText)>
+        <#assign canonicalName = trim(implementType.rawType().getCanonicalText(false))>
         <#if !classSees?contains(canonicalName)> 
             <#assign classSees = classSees + canonicalName>                  
             * @see ${canonicalName} \n
@@ -165,7 +165,7 @@
  * \n
  <#-- the class deprecated annotation --> 
  <#if element.isDeprecated()>
-    * @deprecated <p>the ${element.name} class has be deprecated.</p>\n
+    * @deprecated <p>The ${name?lower_case} class has be deprecated.</p>\n
 </#if> 
  * \n
 <#-- the trim function is to trim the string of name --> 
@@ -192,21 +192,21 @@
         <#if parameter.extendsListTypes?has_content>
             <#list parameter.extendsListTypes as extendType>
                 <#assign rawType = extendType.rawType()> 
-                <#assign presentableName = trim(rawType.presentableText)> 
-                <#assign canonicalName = trim(rawType.canonicalText)> 
+                <#assign presentableName = trim(rawType.getPresentableText(false))> 
+                <#assign canonicalName = trim(rawType.getCanonicalText(false))> 
                 <#if canonicalName?contains(".")>
                     {@link ${canonicalName}}
                 <#else> 
                     ${canonicalName}
                 </#if>
-                 <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                 <p>The generic parameter is <code>${presentableName}</code> type.</p> \n
                 <#if !classSees?contains(canonicalName)> 
                     <#assign classSees = classSees + canonicalName>
                     * @see ${canonicalName}  \n 
                 </#if>
             </#list>
         <#else>
-            {@link java.lang.Object} <p>the parameter can be of any type.</p> \n
+            {@link java.lang.Object} <p>The parameter can be of any type.</p> \n
         </#if>
     </#list>
 </#if>
@@ -214,7 +214,7 @@
 <#-- the class extends class types-->
 <#if element.extendsListTypes?has_content>
     <#list element.extendsListTypes as extendType>
-        <#assign canonicalName = trim(extendType.rawType().canonicalText)>        
+        <#assign canonicalName = trim(extendType.rawType().getCanonicalText(false))>        
         <#if !classSees?contains(canonicalName)> 
             <#assign classSees = classSees + canonicalName>                  
             * @see ${canonicalName} \n
@@ -225,7 +225,7 @@
 <#-- the class implements interface types-->
 <#if element.implementsListTypes?has_content>
     <#list element.implementsListTypes as implementType>
-        <#assign canonicalName = trim(implementType.rawType().canonicalText)>
+        <#assign canonicalName = trim(implementType.rawType().getCanonicalText(false))>
         <#if !classSees?contains(canonicalName)> 
             <#assign classSees = classSees + canonicalName>                  
             * @see ${canonicalName} \n
@@ -270,7 +270,7 @@
  * \n
  <#-- the class deprecated annotation --> 
  <#if element.isDeprecated()>
-    * @deprecated <p>the ${element.name} class has be deprecated.</p>\n
+    * @deprecated <p>The ${name?lower_case} class has be deprecated.</p>\n
 </#if> 
  * \n
 <#-- the trim function is to trim the string of name --> 
@@ -297,21 +297,21 @@
         <#if parameter.extendsListTypes?has_content>
             <#list parameter.extendsListTypes as extendType>
                 <#assign rawType = extendType.rawType()> 
-                <#assign presentableName = trim(rawType.presentableText)> 
-                <#assign canonicalName = trim(rawType.canonicalText)> 
+                <#assign presentableName = trim(rawType.getPresentableText(false))> 
+                <#assign canonicalName = trim(rawType.getCanonicalText(false))> 
                 <#if canonicalName?contains(".")>
                     {@link ${canonicalName}}
                 <#else> 
                     ${canonicalName}
                 </#if>
-                 <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                 <p>The generic parameter is <code>${presentableName}</code> type.</p> \n
                 <#if !classSees?contains(canonicalName)> 
                     <#assign classSees = classSees + canonicalName>
                     * @see ${canonicalName}  \n 
                 </#if>
             </#list>
         <#else>
-            {@link java.lang.Object} <p>the parameter can be of any type.</p> \n
+            {@link java.lang.Object} <p>The parameter can be of any type.</p> \n
         </#if>
     </#list>
 </#if>
@@ -319,7 +319,7 @@
 <#-- the class extends class types-->
 <#if element.extendsListTypes?has_content>
     <#list element.extendsListTypes as extendType>
-        <#assign canonicalName = trim(extendType.rawType().canonicalText)>        
+        <#assign canonicalName = trim(extendType.rawType().getCanonicalText(false))>        
         <#if !classSees?contains(canonicalName)> 
             <#assign classSees = classSees + canonicalName>                  
             * @see ${canonicalName} \n
@@ -330,7 +330,7 @@
 <#-- the class implements interface types-->
 <#if element.implementsListTypes?has_content>
     <#list element.implementsListTypes as implementType>
-        <#assign canonicalName = trim(implementType.rawType().canonicalText)>
+        <#assign canonicalName = trim(implementType.rawType().getCanonicalText(false))>
         <#if !classSees?contains(canonicalName)> 
             <#assign classSees = classSees + canonicalName>                  
             * @see ${canonicalName} \n
@@ -364,11 +364,11 @@
 ```java
 /**\n
  * <code>${element.name}</code>\n
- * Instantiates a new ${name?lower_case}.\n
+ * <p>Instantiates a new ${name?lower_case}.</p>\n
  * \n
  <#-- the method deprecated annotation --> 
  <#if element.isDeprecated()>
-    * @deprecated <p>the ${element.name} method has be deprecated.</p>\n
+    * @deprecated <p>The ${name?lower_case} method has be deprecated.</p>\n
 </#if>
  * \n
 <#-- the trim function is to trim the string of name --> 
@@ -392,15 +392,15 @@
 <#if element.parameterList.parameters?has_content>
     <#list element.parameterList.parameters as parameter>
         <#assign parameterType = parameter.type>
-        <#assign presentableName = trim(parameterType.presentableText)>
-        <#assign canonicalName = trim(parameterType.canonicalText)>         
+        <#assign presentableName = trim(parameterType.getPresentableText(false))>
+        <#assign canonicalName = trim(parameterType.getCanonicalText(false))>         
         * @param ${parameter.name} 
         <#if canonicalName?contains(".")>
             {@link ${canonicalName}}
         <#else> 
             ${canonicalName}
         </#if>
-         <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
+         <p>The ${paramNames[parameter.name]?lower_case} parameter is <code>${presentableName}</code> type.</p> \n
         <#if !methodSees?contains(canonicalName)> 
             <#assign methodSees = methodSees + canonicalName>
             <#if canonicalName?contains(".")>
@@ -442,7 +442,7 @@
         <#else> 
             ${qualifiedName}
         </#if>
-         <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+         <p>The ${exceptionNames[referenceName]?lower_case} is <code>${referenceName}</code> type.</p> \n
         <#if !methodSees?contains(qualifiedName)> 
             <#assign methodSees = methodSees + qualifiedName>   
             * @see ${qualifiedName} \n
@@ -465,11 +465,11 @@
 ```java
 /**\n
  * <code>${element.name}</code>\n
- * <p>the ${partName?lower_case} getter method.</p>\n
+ * <p>The ${partName?lower_case} getter method.</p>\n
  * \n
  <#-- the method deprecated annotation --> 
  <#if element.isDeprecated()>
-    * @deprecated <p>the ${element.name} method has be deprecated.</p>\n
+    * @deprecated <p>The ${name?lower_case} method has be deprecated.</p>\n
 </#if>
  * \n
 <#-- the trim function is to trim the string of name --> 
@@ -496,21 +496,21 @@
         <#if parameter.extendsListTypes?has_content>
             <#list parameter.extendsListTypes as extendType>
                 <#assign rawType = extendType.rawType()> 
-                <#assign presentableName = trim(rawType.presentableText)> 
-                <#assign canonicalName = trim(rawType.canonicalText)>  
+                <#assign presentableName = trim(rawType.getPresentableText(false))> 
+                <#assign canonicalName = trim(rawType.getCanonicalText(false))>  
                 <#if canonicalName?contains(".")>
                     {@link ${canonicalName}}
                 <#else> 
                     ${canonicalName}
                 </#if>
-                 <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                 <p>The generic parameter is <code>${presentableName}</code> type.</p> \n
                 <#if !methodSees?contains(canonicalName)> 
                     <#assign methodSees = methodSees + canonicalName>
                     * @see ${canonicalName}  \n 
                 </#if>
             </#list>
         <#else>
-            {@link java.lang.Object} <p>the parameter can be of any type.</p> \n
+            {@link java.lang.Object} <p>The parameter can be of any type.</p> \n
         </#if>
     </#list>
 </#if>
@@ -519,15 +519,15 @@
 <#if element.parameterList.parameters?has_content>
     <#list element.parameterList.parameters as parameter>
         <#assign parameterType = parameter.type>
-        <#assign presentableName = trim(parameterType.presentableText)>
-        <#assign canonicalName = trim(parameterType.canonicalText)>         
+        <#assign presentableName = trim(parameterType.getPresentableText(false))>
+        <#assign canonicalName = trim(parameterType.getCanonicalText(false))>         
         * @param ${parameter.name}  
         <#if canonicalName?contains(".")>
             {@link ${canonicalName}}
         <#else> 
             ${canonicalName}
         </#if>
-         <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
+         <p>The ${paramNames[parameter.name]?lower_case} parameter is <code>${presentableName}</code> type.</p> \n
         <#if !methodSees?contains(canonicalName)> 
             <#assign methodSees = methodSees + canonicalName>
             <#if canonicalName?contains(".")>
@@ -550,15 +550,15 @@
 <#-- the method return type -->
 <#if isNotVoid>
     <#assign returnType = element.returnType> 
-    <#assign presentableName = trim(returnType.presentableText)>
-    <#assign canonicalName = trim(returnType.canonicalText)>
+    <#assign presentableName = trim(returnType.getPresentableText(false))>
+    <#assign canonicalName = trim(returnType.getCanonicalText(false))>
     * @return 
     <#if canonicalName?contains(".")>
         {@link ${canonicalName}}
     <#else> 
         ${canonicalName}
     </#if>
-     <p>the ${partName} return object is <code>${presentableName}</code> type.</p> \n
+     <p>The ${partName?lower_case} return object is <code>${presentableName}</code> type.</p> \n
     <#if !methodSees?contains(canonicalName)> 
         <#assign methodSees = methodSees + canonicalName>  
         <#if canonicalName?contains(".")>
@@ -589,7 +589,7 @@
         <#else> 
             ${qualifiedName}
         </#if>
-         <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+         <p>The ${exceptionNames[referenceName]?lower_case} is <code>${referenceName}</code> type.</p> \n
         <#if !methodSees?contains(qualifiedName)> 
             <#assign methodSees = methodSees + qualifiedName>   
             * @see ${qualifiedName} \n
@@ -610,11 +610,11 @@
 ```java
 /**\n
  * <code>${element.name}</code>\n
- * <p>the ${partName?lower_case} setter method.</p>\n
+ * <p>The ${partName?lower_case} setter method.</p>\n
  * \n
  <#-- the method deprecated annotation --> 
  <#if element.isDeprecated()>
-    * @deprecated <p>the ${element.name} method has be deprecated.</p>\n
+    * @deprecated <p>The ${name?lower_case} method has be deprecated.</p>\n
 </#if>
  * \n
 <#-- the trim function is to trim the string of name --> 
@@ -641,21 +641,21 @@
         <#if parameter.extendsListTypes?has_content>
             <#list parameter.extendsListTypes as extendType>
                 <#assign rawType = extendType.rawType()> 
-                <#assign presentableName = trim(rawType.presentableText)> 
-                <#assign canonicalName = trim(rawType.canonicalText)>  
+                <#assign presentableName = trim(rawType.getPresentableText(false))> 
+                <#assign canonicalName = trim(rawType.getCanonicalText(false))>  
                 <#if canonicalName?contains(".")>
                     {@link ${canonicalName}}
                 <#else> 
                     ${canonicalName}
                 </#if>
-                 <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                 <p>The generic parameter is <code>${presentableName}</code> type.</p> \n
                 <#if !methodSees?contains(canonicalName)> 
                     <#assign methodSees = methodSees + canonicalName>
                     * @see ${canonicalName}  \n 
                 </#if>
             </#list>
         <#else>
-            {@link java.lang.Object} <p>the parameter can be of any type.</p> \n
+            {@link java.lang.Object} <p>The parameter can be of any type.</p> \n
         </#if>
     </#list>
 </#if>
@@ -664,15 +664,15 @@
 <#if element.parameterList.parameters?has_content>
     <#list element.parameterList.parameters as parameter>
         <#assign parameterType = parameter.type>
-        <#assign presentableName = trim(parameterType.presentableText)>
-        <#assign canonicalName = trim(parameterType.canonicalText)>         
+        <#assign presentableName = trim(parameterType.getPresentableText(false))>
+        <#assign canonicalName = trim(parameterType.getCanonicalText(false))>         
         * @param ${parameter.name} 
         <#if canonicalName?contains(".")>
             {@link ${canonicalName}}
         <#else> 
             ${canonicalName}
         </#if>
-         <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
+         <p>The ${paramNames[parameter.name]?lower_case} parameter is <code>${presentableName}</code> type.</p> \n
         <#if !methodSees?contains(canonicalName)> 
             <#assign methodSees = methodSees + canonicalName>
             <#if canonicalName?contains(".")>
@@ -695,15 +695,15 @@
 <#-- the method return type -->
 <#if isNotVoid>
     <#assign returnType = element.returnType> 
-    <#assign presentableName = trim(returnType.presentableText)>
-    <#assign canonicalName = trim(returnType.canonicalText)>
+    <#assign presentableName = trim(returnType.getPresentableText(false))>
+    <#assign canonicalName = trim(returnType.getCanonicalText(false))>
     * @return 
     <#if canonicalName?contains(".")>
         {@link ${canonicalName}}
     <#else> 
         ${canonicalName}
     </#if>
-     <p>the ${partName} return object is <code>${presentableName}</code> type.</p> \n
+     <p>The ${partName?lower_case} return object is <code>${presentableName}</code> type.</p> \n
     <#if !methodSees?contains(canonicalName)> 
         <#assign methodSees = methodSees + canonicalName>  
         <#if canonicalName?contains(".")>
@@ -734,7 +734,7 @@
         <#else> 
             ${qualifiedName}
         </#if>
-         <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+         <p>The ${exceptionNames[referenceName]?lower_case} is <code>${referenceName}</code> type.</p> \n
         <#if !methodSees?contains(qualifiedName)> 
             <#assign methodSees = methodSees + qualifiedName>   
             * @see ${qualifiedName} \n
@@ -759,7 +759,7 @@
  * \n
  <#-- the method deprecated annotation --> 
  <#if element.isDeprecated()>
-    * @deprecated <p>the ${element.name} method has be deprecated.</p>\n
+    * @deprecated <p>The ${name?lower_case} method has be deprecated.</p>\n
 </#if>
  * \n
 <#-- the trim function is to trim the string of name --> 
@@ -781,7 +781,7 @@
  * \n
 <#-- the method parameters -->
 <#if element.parameterList.parameters?has_content>
-    * @param ${element.parameterList.parameters[0].name} {@link java.lang.String} <p>the input arguments.</p>\n
+    * @param ${element.parameterList.parameters[0].name} {@link java.lang.String} <p>The input arguments.</p>\n
     * @see java.lang.String  \n 
 </#if>   
  * \n
@@ -807,7 +807,7 @@
         <#else> 
             ${qualifiedName}
         </#if>
-         <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+         <p>The ${exceptionNames[referenceName]?lower_case} is <code>${referenceName}</code> type.</p> \n
         <#if !methodSees?contains(qualifiedName)> 
             <#assign methodSees = methodSees + qualifiedName>   
             * @see ${qualifiedName} \n
@@ -829,11 +829,11 @@
 ```java
 /**\n
  * <code>${element.name}</code>\n
- * <p>the ${partName?lower_case} method.</p>\n
+ * <p>The ${partName?lower_case} method.</p>\n
  * \n
  <#-- the method deprecated annotation --> 
  <#if element.isDeprecated()>
-    * @deprecated <p>the ${element.name} method has be deprecated.</p>\n
+    * @deprecated <p>The ${name?lower_case} method has be deprecated.</p>\n
 </#if>
  * \n
 <#-- the trim function is to trim the string of name --> 
@@ -860,21 +860,21 @@
         <#if parameter.extendsListTypes?has_content>
             <#list parameter.extendsListTypes as extendType>
                 <#assign rawType = extendType.rawType()>
-                <#assign presentableName = trim(rawType.presentableText)>
-                <#assign canonicalName = trim(rawType.canonicalText)>  
+                <#assign presentableName = trim(rawType.getPresentableText(false))>
+                <#assign canonicalName = trim(rawType.getCanonicalText(false))>  
                 <#if canonicalName?contains(".")>
                     {@link ${canonicalName}}
                 <#else> 
                     ${canonicalName}
                 </#if>
-                 <p>the generic parameter is <code>${presentableName}</code> type.</p> \n
+                 <p>The generic parameter is <code>${presentableName}</code> type.</p> \n
                 <#if !methodSees?contains(canonicalName)> 
                     <#assign methodSees = methodSees + canonicalName>
                     * @see ${canonicalName}  \n 
                 </#if>
             </#list>
         <#else>
-            {@link java.lang.Object} <p>the parameter can be of any type.</p> \n
+            {@link java.lang.Object} <p>The parameter can be of any type.</p> \n
         </#if>
     </#list>
 </#if>
@@ -883,15 +883,15 @@
 <#if element.parameterList.parameters?has_content>
     <#list element.parameterList.parameters as parameter>
         <#assign parameterType = parameter.type>
-        <#assign presentableName = trim(parameterType.presentableText)>
-        <#assign canonicalName = trim(parameterType.canonicalText)>         
+        <#assign presentableName = trim(parameterType.getPresentableText(false))>
+        <#assign canonicalName = trim(parameterType.getCanonicalText(false))>         
         * @param ${parameter.name} 
         <#if canonicalName?contains(".")>
             {@link ${canonicalName}}
         <#else> 
             ${canonicalName}
         </#if>
-         <p>the ${paramNames[parameter.name]} parameter is <code>${presentableName}</code> type.</p> \n
+         <p>The ${paramNames[parameter.name]?lower_case} parameter is <code>${presentableName}</code> type.</p> \n
         <#if !methodSees?contains(canonicalName)> 
             <#assign methodSees = methodSees + canonicalName>
             <#if canonicalName?contains(".")>
@@ -914,15 +914,15 @@
 <#-- the method return type -->
 <#if isNotVoid>
     <#assign returnType = element.returnType> 
-    <#assign presentableName = trim(returnType.presentableText)>
-    <#assign canonicalName = trim(returnType.canonicalText)>
+    <#assign presentableName = trim(returnType.getPresentableText(false))>
+    <#assign canonicalName = trim(returnType.getCanonicalText(false))>
     * @return 
     <#if canonicalName?contains(".")>
         {@link ${canonicalName}}
     <#else> 
         ${canonicalName}
     </#if>
-     <p>the ${partName} return object is <code>${presentableName}</code> type.</p> \n
+     <p>The ${partName?lower_case} return object is <code>${presentableName}</code> type.</p> \n
     <#if !methodSees?contains(canonicalName)> 
         <#assign methodSees = methodSees + canonicalName>  
         <#if canonicalName?contains(".")>
@@ -953,7 +953,7 @@
         <#else> 
             ${qualifiedName}
         </#if>
-         <p>the ${exceptionNames[referenceName]} is <code>${referenceName}</code> type.</p> \n
+         <p>The ${exceptionNames[referenceName]?lower_case} is <code>${referenceName}</code> type.</p> \n
         <#if !methodSees?contains(qualifiedName)> 
             <#assign methodSees = methodSees + qualifiedName>   
             * @see ${qualifiedName} \n
@@ -993,17 +993,17 @@
 <#assign fieldSees = trim(element.parent.qualifiedName)> 
  * \n
 <#assign fieldType = element.type> 
-<#assign canonicalName = trim(fieldType.canonicalText)>
+<#assign canonicalName = trim(fieldType.getCanonicalText(false))>
  * <code>${element.name}</code>\n
 <#if canonicalName?contains(".")>
-    * {@link ${canonicalName}} <p>the constant <code>${element.name}</code> field.</p>\n
+    * {@link ${canonicalName}} <p>The constant <code>${element.name}</code> field.</p>\n
 <#else> 
-    * <p>the constant <code>${element.name}</code> field.</p>\n
+    * <p>The constant <code>${element.name}</code> field.</p>\n
 </#if>
  * \n
  <#-- the field deprecated annotation --> 
 <#if element.isDeprecated()>
-    * @deprecated <p>the <code>${element.name}</code> field has be deprecated.</p>\n
+    * @deprecated <p>The <code>${element.name}</code> field has be deprecated.</p>\n
 </#if>
  * \n 
 <#-- the field type --> 
@@ -1056,25 +1056,25 @@
 <#assign fieldSees = trim(element.parent.qualifiedName)> 
  * \n
 <#assign fieldType = element.type> 
-<#assign canonicalName = trim(fieldType.canonicalText)>
+<#assign canonicalName = trim(fieldType.getCanonicalText(false))>
  * <code>${element.name}</code>\n
 <#if element.parent.isInterface()>
     <#if canonicalName?contains(".")>
-        * {@link ${canonicalName}} <p>the constant <code>${element.name}</code> field.</p>\n
+        * {@link ${canonicalName}} <p>The constant <code>${element.name}</code> field.</p>\n
     <#else> 
-        * <p>the constant <code>${element.name}</code> field.</p>\n
+        * <p>The constant <code>${element.name}</code> field.</p>\n
     </#if>
  <#else>
     <#if canonicalName?contains(".")>
-        * {@link ${canonicalName}} <p>the <code>${element.name}</code> field.</p>\n
+        * {@link ${canonicalName}} <p>The <code>${element.name}</code> field.</p>\n
     <#else> 
-        * <p>the <code>${element.name}</code> field.</p>\n
+        * <p>The <code>${element.name}</code> field.</p>\n
     </#if>
  </#if>
  * \n
  <#-- the field deprecated annotation --> 
 <#if element.isDeprecated()>
-    * @deprecated <p>the <code>${element.name}</code> field has be deprecated.</p>\n
+    * @deprecated <p>The <code>${element.name}</code> field has be deprecated.</p>\n
 </#if>
  * \n 
 <#-- the field type --> 
@@ -1127,23 +1127,23 @@
 <#assign fieldSees = trim(element.parent.qualifiedName)> 
  * \n
 <#assign fieldType = element.type> 
-<#assign canonicalName = trim(fieldType.canonicalText)>
+<#assign canonicalName = trim(fieldType.getCanonicalText(false))>
  * <code>${element.name}</code>\n
  <#if element.parent.isInterface()>
     <#if canonicalName?contains(".")>
-        * {@link ${canonicalName}} <p>the constant <code>${element.name}</code> field.</p>\n
+        * {@link ${canonicalName}} <p>The constant <code>${element.name}</code> field.</p>\n
     <#else> 
-        * <p>the constant <code>${element.name}</code> field.</p>\n
+        * <p>The constant <code>${element.name}</code> field.</p>\n
     </#if> 
  <#elseif element.parent.isEnum()>
-    * <p>the ${name} ${typeName} field.</p>\n
+    * <p>The ${name?lower_case} ${typeName?lower_case} field.</p>\n
  <#else>
-    * <p>the ${name} field.</p>\n 
+    * <p>The ${name?lower_case} field.</p>\n 
  </#if>
  * \n
  <#-- the field deprecated annotation --> 
 <#if element.isDeprecated()>
-    * @deprecated <p>the <code>${element.name}</code> field has be deprecated.</p>\n
+    * @deprecated <p>The <code>${element.name}</code> field has be deprecated.</p>\n
 </#if>
  * \n
 <#-- the field type --> 
